@@ -1,0 +1,109 @@
+@import "tailwindcss" source(none);
+@import "./prompt.css";
+
+/* ระบุโฟลเดอร์เทมเพลตที่ Tailwind ใช้ค้นหาคลาสในไฟล์ PHP */
+@source "../../*.php";
+@source "../../admin";
+@source "../../config";
+@source "../../manager";
+@source "../../official";
+@source "../../operation";
+@source "../../pr";
+
+@theme {
+    --font-sans: "Prompt", system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply min-h-screen bg-white text-sm leading-relaxed text-slate-800 antialiased sm:text-base;
+    }
+
+    h1, h2, h3, h4, h5 { @apply text-blue-950; }
+    p { @apply mb-3; }
+    label { @apply text-sm font-medium text-slate-700; }
+    summary { @apply cursor-pointer font-medium text-blue-800; }
+    a { @apply text-blue-800 underline-offset-4 hover:underline; }
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        @apply outline-2 outline-offset-2 outline-blue-600;
+    }
+}
+
+@layer components {
+    /* ส่วนหัว โครงหน้า และระยะขอบที่ใช้ร่วมกัน */
+    .site-shell { @apply mx-auto w-full max-w-6xl px-4 sm:px-7 lg:px-8; }
+    .site-header { @apply border-b border-blue-900 bg-blue-800 text-white; }
+    .site-header-inner { @apply flex min-h-16 flex-wrap items-center justify-between gap-x-5 gap-y-2 py-4; }
+    .site-brand { @apply flex min-w-0 items-center gap-3 text-sm font-semibold leading-snug text-white hover:no-underline sm:text-base; }
+    .site-logo { @apply h-auto w-10 shrink-0; }
+    .site-brand-text { @apply min-w-0; }
+    .site-heading { @apply mb-5 text-2xl leading-snug font-semibold tracking-tight sm:text-3xl; }
+    main:has(> .sign-in-panel) { @apply max-w-lg; }
+    .section-title { @apply mb-3 text-lg leading-snug font-semibold; }
+    .public-hero {
+        @apply mb-6 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-8 sm:px-8 sm:py-10;
+    }
+    .public-hero .site-heading { @apply max-w-3xl sm:text-4xl; }
+    .public-section { @apply mb-6 scroll-mt-6 sm:mb-8; }
+
+    .panel { @apply min-w-0 rounded-xl border border-blue-200 bg-white shadow-sm; }
+    .panel-body { @apply p-4 sm:p-6; }
+    .panel-heading { @apply rounded-t-xl border-b border-blue-200 bg-blue-50 px-4 py-3 font-semibold text-blue-950 sm:px-6; }
+    .form-grid { @apply grid min-w-0 grid-cols-12 gap-x-4; }
+    .form-grid > * { @apply col-span-12 min-w-0; }
+    .form-field {
+        @apply block w-full min-w-0 rounded-lg border border-blue-300 bg-white px-3 py-2 text-sm text-slate-900
+            placeholder:text-slate-500 disabled:bg-blue-50;
+    }
+    label > .form-field { @apply mt-1; }
+    .form-label { @apply mb-1.5 block; }
+    .form-field[type="file"]::file-selector-button { @apply mr-3 cursor-pointer rounded-md bg-blue-50 px-3 py-1 font-medium text-blue-900; }
+    .input-group { @apply flex flex-wrap gap-2 sm:flex-nowrap; }
+    .input-group > .form-field { @apply grow basis-48; }
+    .input-group > button { @apply shrink-0; }
+
+    .button {
+        @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-transparent
+            px-3.5 py-2 text-center text-sm leading-tight font-medium no-underline transition-colors
+            hover:no-underline disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .button-sm { @apply min-h-8 px-2.5 py-1.5 text-xs; }
+    .button-primary, .button-success { @apply bg-blue-700 text-white hover:bg-blue-800; }
+    .button-secondary { @apply bg-blue-100 text-blue-950 hover:bg-blue-200; }
+    .button-warning { @apply bg-amber-100 text-amber-950 hover:bg-amber-200; }
+    .button-outline, .button-outline-primary { @apply border-blue-300 bg-white text-blue-800 hover:bg-blue-50; }
+    .button-outline-danger { @apply border-rose-200 bg-white text-rose-800 hover:bg-rose-50; }
+    .button-on-dark { @apply border-blue-300 text-white hover:bg-blue-900 focus-visible:outline-blue-100; }
+
+    .notice { @apply mb-4 rounded-lg border px-4 py-3 text-sm; }
+    .notice-info { @apply border-blue-200 bg-blue-50 text-blue-950; }
+    .notice-success { @apply border-emerald-200 bg-emerald-50 text-emerald-950; }
+    .notice-warning { @apply border-amber-200 bg-amber-50 text-amber-950; }
+    .notice-danger { @apply border-rose-200 bg-rose-50 text-rose-950; }
+    .status-tag { @apply inline-flex shrink-0 rounded-md px-2 py-1 text-xs leading-none font-medium; }
+    .status-neutral { @apply bg-blue-50 text-blue-900; }
+    .status-warning { @apply bg-amber-100 text-amber-950; }
+
+    /* เมื่อคอลัมน์กว้างกว่าจอ ให้เลื่อนเฉพาะกรอบตาราง */
+    .data-scroll { @apply max-w-full overflow-x-auto rounded-lg border border-blue-200 bg-white; }
+    .data-table { @apply w-full min-w-[40rem] border-collapse bg-white text-left text-sm; }
+    .data-table th, .data-table td { @apply border-b border-blue-100 px-3 py-3 align-middle wrap-anywhere sm:px-4; }
+    .data-table th { @apply bg-blue-100 font-semibold text-blue-950; }
+    .data-table tbody tr:last-child td { @apply border-b-0; }
+    .data-table tbody tr:hover { @apply bg-blue-50; }
+    .data-table td:first-child { @apply max-w-72; }
+    .single-line-table { @apply min-w-0 wrap-anywhere; }
+    .compact-table { @apply min-w-0 table-fixed; }
+    .compact-table th, .compact-table td { @apply px-2 sm:px-3; }
+    .dialog-trigger { @apply size-9 min-h-0 shrink-0 px-0 py-0 text-xl leading-none; }
+    .table-dialog {
+        @apply fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg
+            overflow-y-auto rounded-xl border border-blue-200 bg-white p-4 text-slate-800 shadow-xl sm:p-6;
+    }
+    .table-dialog::backdrop { @apply bg-blue-950/45; }
+
+    .item-list { @apply divide-y divide-blue-100 overflow-hidden rounded-lg border border-blue-200 bg-white; }
+    .item-list:empty { display: none; }
+    .item-row { @apply px-4 py-3; }
+    .item-link { @apply block text-blue-950 hover:bg-blue-50 hover:no-underline focus-visible:outline-offset-[-2px]; }
+}

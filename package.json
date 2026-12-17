@@ -1,0 +1,11 @@
+{
+  "name": "sport-v4",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/sport.css -o assets/css/sport.min.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

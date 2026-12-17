@@ -1,0 +1,6 @@
+node_modules/
+/DEMO-LOCAL.md
+
+# ภาพที่ผู้ใช้หรือทีมงานอัปโหลดจากเครื่องทดสอบ
+/database/covers/*
+!/database/covers/.htaccess

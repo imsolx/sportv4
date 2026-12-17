@@ -1,0 +1,4 @@
+# เอกสารสำหรับนักพัฒนาและข้อมูลบัญชีเฉพาะเครื่อง
+<FilesMatch "^(README|DEMO-LOCAL)\.md$">
+    Require all denied
+</FilesMatch>
